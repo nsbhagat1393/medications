@@ -1,0 +1,342 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Dr. Arjun Rao",
+      "email": "clinician@demo.com",
+      "password": "Password123!",
+      "role": "clinician"
+    },
+    {
+      "id": "2",
+      "name": "Nurse Meera Iyer",
+      "email": "nurse@demo.com",
+      "password": "Password123!",
+      "role": "nurse"
+    }
+  ],
+  "patients": [
+    {
+      "id": "101",
+      "mrn": "MRN-000101",
+      "firstName": "Rahul",
+      "lastName": "Sharma",
+      "dob": "1982-04-14",
+      "gender": "male",
+      "phone": "+91-90000-00001",
+      "modalityEligible": {
+        "chairside": true,
+        "homeside": false
+      },
+      "dialysisNotes": "AV fistula, Mon/Wed/Fri schedule.",
+      "createdAt": "2026-04-01T09:10:00.000Z"
+    },
+    {
+      "id": "102",
+      "mrn": "MRN-000102",
+      "firstName": "Ananya",
+      "lastName": "Kumar",
+      "dob": "1975-11-02",
+      "gender": "female",
+      "phone": "+91-90000-00002",
+      "modalityEligible": {
+        "chairside": true,
+        "homeside": true
+      },
+      "dialysisNotes": "Home HD candidate, training ongoing.",
+      "createdAt": "2026-04-02T10:30:00.000Z"
+    },
+    {
+      "id": "103",
+      "mrn": "MRN-000103",
+      "firstName": "Vikram",
+      "lastName": "Singh",
+      "dob": "1990-07-19",
+      "gender": "male",
+      "phone": "+91-90000-00003",
+      "modalityEligible": {
+        "chairside": false,
+        "homeside": true
+      },
+      "dialysisNotes": "Peritoneal to home HD transition.",
+      "createdAt": "2026-04-03T11:45:00.000Z"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "1001",
+      "patientId": 101,
+      "type": "chairside",
+      "initiatedByUserId": 2,
+      "initiatedByRole": "nurse",
+      "initiatedAt": "2026-03-09T05:30:00.000Z",
+      "status": "initiated",
+      "notes": "Pre-HD vitals stable."
+    },
+    {
+      "id": "1002",
+      "patientId": 102,
+      "type": "homeside",
+      "initiatedByUserId": 2,
+      "initiatedByRole": "nurse",
+      "initiatedAt": "2026-04-08T16:15:00.000Z",
+      "status": "initiated",
+      "notes": "Training session started."
+    },
+    {
+      "patientId": "101",
+      "type": "chairside",
+      "initiatedByUserId": "1",
+      "initiatedByRole": "clinician",
+      "initiatedAt": "2026-04-10T12:45:29.283Z",
+      "status": "initiated",
+      "notes": "Test notes",
+      "id": "coTyVJh0O84"
+    },
+    {
+      "patientId": "102",
+      "type": "homeside",
+      "initiatedByUserId": "2",
+      "initiatedByRole": "nurse",
+      "initiatedAt": "2026-04-10T12:46:42.733Z",
+      "status": "initiated",
+      "notes": "Test check",
+      "id": "8BYg7EexKCQ"
+    },
+    {
+      "patientId": 101,
+      "type": "homeside",
+      "initiatedByUserId": "1",
+      "initiatedByRole": "clinician",
+      "initiatedAt": "2026-04-15T07:50:53.226Z",
+      "status": "initiated",
+      "notes": "wqwqw",
+      "id": "tl6XGYy9o1E"
+    }
+  ],
+  "medications": [
+    {
+      "id": "2001",
+      "patientId": 101,
+      "name": "Erythropoietin",
+      "dose": "4000 IU",
+      "route": "IV",
+      "frequency": "Thrice weekly",
+      "startDate": "2026-03-15",
+      "status": "discontinued",
+      "endDate": "2026-04-10",
+      "discontinuedAt": "2026-04-10T13:12:39.549Z",
+      "discontinuedByUserId": "1",
+      "discontinueReason": "Discontinued by clinician"
+    },
+    {
+      "id": "2002",
+      "patientId": 102,
+      "name": "Sevelamer",
+      "dose": "800 mg",
+      "route": "PO",
+      "frequency": "TID with meals",
+      "startDate": "2026-02-20",
+      "status": "active",
+      "reconciliationDecision": "accepted",
+      "reconciledAt": "2026-04-10T14:01:14.568Z",
+      "reconciledByUserId": "1"
+    },
+    {
+      "id": "2003",
+      "patientId": 102,
+      "name": "Amlodipine",
+      "dose": "5 mg",
+      "route": "PO",
+      "frequency": "Once daily",
+      "startDate": "2025-12-01",
+      "endDate": "2026-04-05",
+      "status": "discontinued",
+      "discontinuedByUserId": 1,
+      "discontinuedAt": "2026-04-05T09:00:00.000Z",
+      "discontinueReason": "BP controlled; regimen adjusted."
+    },
+    {
+      "patientId": "102",
+      "name": "Endomorphine",
+      "dose": "3000IU",
+      "route": "PO",
+      "frequency": "Once daily",
+      "startDate": "2026-04-10",
+      "status": "active",
+      "id": "BWg18IlFNsw",
+      "reconciliationDecision": "rejected",
+      "reconciledAt": "2026-04-10T14:07:22.069Z",
+      "reconciledByUserId": "1"
+    },
+    {
+      "patientId": "102",
+      "name": "Test",
+      "dose": "100",
+      "route": "IV",
+      "frequency": "Once",
+      "startDate": "2026-04-02",
+      "status": "active",
+      "id": "HsJCfhxqJeY",
+      "reconciliationDecision": "rejected",
+      "reconciledAt": "2026-04-10T14:07:11.220Z",
+      "reconciledByUserId": "1"
+    },
+    {
+      "patientId": "102",
+      "name": "Test2",
+      "dose": "100",
+      "route": "IV",
+      "frequency": "200",
+      "startDate": "2026-04-02",
+      "status": "active",
+      "id": "2oc18sL7Bfo"
+    },
+    {
+      "patientId": 101,
+      "name": "cxv",
+      "dose": "xcv",
+      "route": "xcv",
+      "frequency": "xcv",
+      "startDate": "32323-02-12",
+      "status": "active",
+      "id": "IWSm78QXeTo",
+      "reconciliationDecision": "rejected",
+      "reconciledAt": "2026-04-15T07:50:40.481Z",
+      "reconciledByUserId": "1"
+    }
+  ],
+  "historyEvents": [
+    {
+      "id": "3001",
+      "patientId": 101,
+      "kind": "session_initiated",
+      "at": "2026-04-09T05:30:00.000Z",
+      "byUserId": 2,
+      "byRole": "nurse",
+      "refId": 1001,
+      "summary": "Chairside session initiated by Nurse Meera Iyer."
+    },
+    {
+      "id": "3002",
+      "patientId": 101,
+      "kind": "med_added",
+      "at": "2026-03-15T10:00:00.000Z",
+      "byUserId": 1,
+      "byRole": "clinician",
+      "refId": 2001,
+      "summary": "Medication added: Erythropoietin 4000 IU IV (Thrice weekly)."
+    },
+    {
+      "id": "3003",
+      "patientId": 102,
+      "kind": "session_initiated",
+      "at": "2026-04-08T16:15:00.000Z",
+      "byUserId": 2,
+      "byRole": "nurse",
+      "refId": 1002,
+      "summary": "Homeside session initiated by Nurse Meera Iyer."
+    },
+    {
+      "id": "3004",
+      "patientId": 102,
+      "kind": "med_added",
+      "at": "2026-02-20T11:10:00.000Z",
+      "byUserId": 1,
+      "byRole": "clinician",
+      "refId": 2002,
+      "summary": "Medication added: Sevelamer 800 mg PO (TID with meals)."
+    },
+    {
+      "id": "3005",
+      "patientId": 102,
+      "kind": "med_discontinued",
+      "at": "2026-04-05T09:00:00.000Z",
+      "byUserId": 1,
+      "byRole": "clinician",
+      "refId": 2003,
+      "summary": "Medication discontinued: Amlodipine 5 mg PO (Once daily). Reason: BP controlled; regimen adjusted."
+    },
+    {
+      "patientId": "101",
+      "kind": "session_initiated",
+      "at": "2026-04-10T12:45:29.283Z",
+      "byUserId": "1",
+      "byRole": "clinician",
+      "refId": "coTyVJh0O84",
+      "summary": "Chairside session initiated by Dr. Arjun Rao for Rahul Sharma.",
+      "id": "bQ0V1droi8s"
+    },
+    {
+      "patientId": "102",
+      "kind": "session_initiated",
+      "at": "2026-04-10T12:46:42.733Z",
+      "byUserId": "2",
+      "byRole": "nurse",
+      "refId": "8BYg7EexKCQ",
+      "summary": "Homeside session initiated by Nurse Meera Iyer for Ananya Kumar.",
+      "id": "RZAvmmUqkpY"
+    },
+    {
+      "patientId": "101",
+      "kind": "med_discontinued",
+      "at": "2026-04-10T13:12:39.549Z",
+      "byUserId": "1",
+      "byRole": "clinician",
+      "refId": "2001",
+      "summary": "Medication discontinued: Erythropoietin 4000 IU IV (Thrice weekly).",
+      "id": "aOLETowN_Hc"
+    },
+    {
+      "patientId": "102",
+      "kind": "med_added",
+      "at": "2026-04-10T13:23:30.610Z",
+      "byUserId": "1",
+      "byRole": "clinician",
+      "refId": "BWg18IlFNsw",
+      "summary": "Medication added: Endomorphine 3000IU PO (Once daily).",
+      "id": "ayrQFpLu4g8"
+    },
+    {
+      "patientId": "102",
+      "kind": "med_added",
+      "at": "2026-04-10T14:01:47.813Z",
+      "byUserId": "1",
+      "byRole": "clinician",
+      "refId": "HsJCfhxqJeY",
+      "summary": "Medication added: Test 100 IV (Once).",
+      "id": "4KxMVrwKfeE"
+    },
+    {
+      "patientId": "102",
+      "kind": "med_added",
+      "at": "2026-04-10T14:02:31.911Z",
+      "byUserId": "1",
+      "byRole": "clinician",
+      "refId": "2oc18sL7Bfo",
+      "summary": "Medication added: Test2 100 IV (200).",
+      "id": "AbeDF2andoU"
+    },
+    {
+      "patientId": 101,
+      "kind": "med_added",
+      "at": "2026-04-15T07:50:35.314Z",
+      "byUserId": "1",
+      "byRole": "clinician",
+      "refId": "IWSm78QXeTo",
+      "summary": "Medication added: cxv xcv xcv (xcv).",
+      "id": "LEJ79a2u_u0"
+    },
+    {
+      "patientId": 101,
+      "kind": "session_initiated",
+      "at": "2026-04-15T07:50:53.226Z",
+      "byUserId": "1",
+      "byRole": "clinician",
+      "refId": "tl6XGYy9o1E",
+      "summary": "Homeside session initiated by Dr. Arjun Rao for Rahul Sharma.",
+      "id": "JiZpLfyOU7w"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
