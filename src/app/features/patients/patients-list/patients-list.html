@@ -1,0 +1,49 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>Patients</mat-card-title>
+    <mat-card-subtitle>Dialysis patients and session initiation status</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <table mat-table [dataSource]="(rows$ | async) ?? []" class="table">
+      <ng-container matColumnDef="mrn">
+        <th mat-header-cell *matHeaderCellDef>MRN</th>
+        <td mat-cell *matCellDef="let p">{{ p.mrn }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Name</th>
+        <td mat-cell *matCellDef="let p">
+          <a [routerLink]="['/dashboard/patients', p.id]">{{ p.fullName }}</a>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="dob">
+        <th mat-header-cell *matHeaderCellDef>DOB</th>
+        <td mat-cell *matCellDef="let p">{{ p.dob | date }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="phone">
+        <th mat-header-cell *matHeaderCellDef>Phone</th>
+        <td mat-cell *matCellDef="let p">{{ p.phone ?? '—' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="chairside">
+        <th mat-header-cell *matHeaderCellDef>Chairside</th>
+        <td mat-cell *matCellDef="let p">
+          {{ p.chairsideInitiated ? 'Initiated' : 'Not initiated' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="homeside">
+        <th mat-header-cell *matHeaderCellDef>Homeside</th>
+        <td mat-cell *matCellDef="let p">
+          {{ p.homesideInitiated ? 'Initiated' : 'Not initiated' }}
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+  </mat-card-content>
+</mat-card>

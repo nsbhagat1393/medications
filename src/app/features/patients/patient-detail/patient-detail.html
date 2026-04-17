@@ -1,0 +1,299 @@
+@if (vm$ | async; as vm) {
+  @if (!vm.patient) {
+    <mat-card>
+      <mat-card-content>
+        <p>Patient not found.</p>
+        <a mat-button color="primary" routerLink="/dashboard/patients">Back to patients</a>
+      </mat-card-content>
+    </mat-card>
+  } @else {
+    <mat-card class="header">
+      <mat-card-title>
+        {{ vm.patient.firstName }} {{ vm.patient.lastName }} ({{ vm.patient.mrn }})
+      </mat-card-title>
+      <mat-card-subtitle>
+        DOB: {{ vm.patient.dob | date }} · Phone: {{ vm.patient.phone ?? '—' }}
+      </mat-card-subtitle>
+    </mat-card>
+
+    <mat-tab-group>
+      <mat-tab label="Summary">
+        <div class="tab">
+          <mat-card>
+            <mat-card-content>
+              <div class="grid">
+                <div><strong>Gender</strong><div>{{ vm.patient.gender ?? '—' }}</div></div>
+                <div>
+                  <strong>Eligible</strong>
+                  <div>
+                    Chairside: {{ vm.patient.modalityEligible.chairside ? 'Yes' : 'No' }} · Homeside:
+                    {{ vm.patient.modalityEligible.homeside ? 'Yes' : 'No' }}
+                  </div>
+                </div>
+                <div class="span2">
+                  <strong>Notes</strong>
+                  <div>{{ vm.patient.dialysisNotes ?? '—' }}</div>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="History">
+        <div class="tab">
+          <mat-card>
+            <mat-card-content>
+              <mat-list>
+                @for (e of vm.history; track e.id) {
+                  <mat-list-item>
+                    <div matListItemTitle>{{ e.summary }}</div>
+                    <div matListItemLine>{{ e.at | date:'medium' }} · {{ e.byRole }}</div>
+                  </mat-list-item>
+                  <mat-divider />
+                } @empty {
+                  <mat-list-item>No history yet.</mat-list-item>
+                }
+              </mat-list>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Medications">
+        <div class="tab">
+          <mat-card>
+            <mat-card-content>
+              @if (vm.role === 'nurse') {
+                <p class="note">Read-only view (nurse role).</p>
+              }
+
+              <mat-list>
+                @for (m of vm.medications; track m.id) {
+                  <mat-list-item>
+                    <div matListItemTitle>
+                      {{ m.name }} — {{ m.dose }} {{ m.route }} ({{ m.frequency }})
+                    </div>
+                    <div matListItemLine>
+                      Status: {{ m.status }} · Start: {{ m.startDate | date }} @if (m.endDate) { · End:
+                      {{ m.endDate | date }} }
+                    </div>
+                    @if (vm.role === 'clinician' && m.status === 'active') {
+                      <button mat-button type="button" (click)="discontinueMedication(vm.patient.id, m)">
+                        Discontinue
+                      </button>
+                    }
+                  </mat-list-item>
+                  <mat-divider />
+                } @empty {
+                  <mat-list-item>No medications yet.</mat-list-item>
+                }
+              </mat-list>
+
+              @if (vm.role === 'clinician') {
+                <div class="add-med">
+                  @if (!isAddMedicationOpen()) {
+                    <button mat-flat-button color="primary" type="button" (click)="isAddMedicationOpen.set(true)">
+                      Add medication
+                    </button>
+                  } @else {
+                    <form
+                      class="med-form"
+                      [formGroup]="addMedicationForm"
+                      (ngSubmit)="addMedication(vm.patient.id)"
+                    >
+                      <div class="med-grid">
+                        <mat-form-field appearance="outline">
+                          <mat-label>Name</mat-label>
+                          <input matInput formControlName="name" />
+                          @if (addMedicationForm.controls.name.touched && addMedicationForm.controls.name.invalid) {
+                            <mat-error>Required</mat-error>
+                          }
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline">
+                          <mat-label>Dose</mat-label>
+                          <input matInput formControlName="dose" placeholder="e.g., 4000 IU" />
+                          @if (addMedicationForm.controls.dose.touched && addMedicationForm.controls.dose.invalid) {
+                            <mat-error>Required</mat-error>
+                          }
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline">
+                          <mat-label>Route</mat-label>
+                          <input matInput formControlName="route" placeholder="PO/IV/SC" />
+                          @if (addMedicationForm.controls.route.touched && addMedicationForm.controls.route.invalid) {
+                            <mat-error>Required</mat-error>
+                          }
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline">
+                          <mat-label>Frequency</mat-label>
+                          <input matInput formControlName="frequency" placeholder="Once daily" />
+                          @if (
+                            addMedicationForm.controls.frequency.touched &&
+                            addMedicationForm.controls.frequency.invalid
+                          ) {
+                            <mat-error>Required</mat-error>
+                          }
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline">
+                          <mat-label>Start date</mat-label>
+                          <input matInput type="date" formControlName="startDate" />
+                          @if (
+                            addMedicationForm.controls.startDate.touched &&
+                            addMedicationForm.controls.startDate.invalid
+                          ) {
+                            <mat-error>Required</mat-error>
+                          }
+                        </mat-form-field>
+                      </div>
+
+                      <div class="add-actions">
+                        <button mat-flat-button color="primary" type="submit">Save</button>
+                        <button mat-button type="button" (click)="isAddMedicationOpen.set(false)">
+                          Cancel
+                        </button>
+                      </div>
+                    </form>
+                  }
+                </div>
+              }
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Reconcile medications">
+        <div class="tab">
+          <mat-card>
+            <mat-card-header>
+              <mat-card-title>Medication Reconciliation</mat-card-title>
+              <mat-card-subtitle>
+                Accept/Reject actions are available for clinicians only.
+              </mat-card-subtitle>
+            </mat-card-header>
+
+            <mat-card-content>
+              @if (vm.role === 'nurse') {
+                <p class="note">Read-only view (nurse role).</p>
+              }
+
+              <div class="reconcile-section">
+                <h3>Home Medications</h3>
+                <mat-list>
+                  @for (m of vm.reconciliation.home; track m.id) {
+                    <mat-list-item>
+                      <div matListItemTitle>
+                        {{ m.name }} — {{ m.dose }} ({{ m.frequency }})
+                      </div>
+                      <div matListItemLine>Status: {{ m.reconciliationDecision }}</div>
+                      @if (vm.role === 'clinician') {
+                        <div class="actions">
+                          <button
+                            mat-button
+                            type="button"
+                            [disabled]="m.reconciliationDecision !== 'pending'"
+                            (click)="reconcileMedication(vm.patient.id, m, 'accepted')"
+                          >
+                            Accept
+                          </button>
+                          <button
+                            mat-button
+                            type="button"
+                            [disabled]="m.reconciliationDecision !== 'pending'"
+                            (click)="reconcileMedication(vm.patient.id, m, 'rejected')"
+                          >
+                            Reject
+                          </button>
+                        </div>
+                      }
+                    </mat-list-item>
+                    <mat-divider />
+                  } @empty {
+                    <mat-list-item>No home medications.</mat-list-item>
+                  }
+                </mat-list>
+              </div>
+
+              <div class="reconcile-section">
+                <h3>Clinic Medications</h3>
+                <mat-list>
+                  @for (m of vm.reconciliation.clinic; track m.id) {
+                    <mat-list-item>
+                      <div matListItemTitle>
+                        {{ m.name }} — {{ m.dose }} ({{ m.frequency }})
+                      </div>
+                      <div matListItemLine>Status: {{ m.reconciliationDecision }}</div>
+                      @if (vm.role === 'clinician') {
+                        <div class="actions">
+                          <button
+                            mat-button
+                            type="button"
+                            [disabled]="m.reconciliationDecision !== 'pending'"
+                            (click)="reconcileMedication(vm.patient.id, m, 'accepted')"
+                          >
+                            Accept
+                          </button>
+                          <button
+                            mat-button
+                            type="button"
+                            [disabled]="m.reconciliationDecision !== 'pending'"
+                            (click)="reconcileMedication(vm.patient.id, m, 'rejected')"
+                          >
+                            Reject
+                          </button>
+                        </div>
+                      }
+                    </mat-list-item>
+                    <mat-divider />
+                  } @empty {
+                    <mat-list-item>No clinic medications.</mat-list-item>
+                  }
+                </mat-list>
+              </div>
+
+              <div class="reconcile-section">
+                <h3>Pharmacy Medications</h3>
+                <mat-list>
+                  @for (m of vm.reconciliation.pharmacy; track m.id) {
+                    <mat-list-item>
+                      <div matListItemTitle>
+                        {{ m.name }} — {{ m.dose }} ({{ m.frequency }})
+                      </div>
+                      <div matListItemLine>Status: {{ m.reconciliationDecision }}</div>
+                      @if (vm.role === 'clinician') {
+                        <div class="actions">
+                          <button
+                            mat-button
+                            type="button"
+                            [disabled]="m.reconciliationDecision !== 'pending'"
+                            (click)="reconcileMedication(vm.patient.id, m, 'accepted')"
+                          >
+                            Accept
+                          </button>
+                          <button
+                            mat-button
+                            type="button"
+                            [disabled]="m.reconciliationDecision !== 'pending'"
+                            (click)="reconcileMedication(vm.patient.id, m, 'rejected')"
+                          >
+                            Reject
+                          </button>
+                        </div>
+                      }
+                    </mat-list-item>
+                    <mat-divider />
+                  } @empty {
+                    <mat-list-item>No pharmacy medications.</mat-list-item>
+                  }
+                </mat-list>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  }
+}

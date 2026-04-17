@@ -1,0 +1,28 @@
+.page {
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: #f6f7fb;
+}
+
+.card {
+  width: min(520px, 100%);
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.submit {
+  height: 44px;
+}
+
+.hint {
+  margin-top: 8px;
+  font-size: 12px;
+  opacity: 0.8;
+  line-height: 1.4;
+}
